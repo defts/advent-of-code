@@ -1,9 +1,21 @@
 package utils
 
+import (
+	"strings"
+)
+
 type Grid[T any] struct {
 	Nodes map[Position]T
 	Rows  int
 	Cols  int
+}
+
+func NewGridFromString(s string) Grid[rune] {
+	var g [][]rune
+	for _, line := range strings.Fields(s) {
+		g = append(g, []rune(line))
+	}
+	return NewGrid(g)
 }
 
 func NewGrid[T any](nodes [][]T) Grid[T] {
