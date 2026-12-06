@@ -31,32 +31,13 @@ func (d Direction) Turn(turn Direction) Direction {
 	if turn != Left && turn != Right {
 		panic("should be left or right")
 	}
-
-	switch d {
-	case Up:
-		return turn
-	case Down:
-		switch turn {
-		case Left:
-			return Right
-		case Right:
-			return Left
-		}
-	case Left:
-		switch turn {
-		case Left:
-			return Down
-		case Right:
-			return Up
-		}
-	case Right:
-		switch turn {
-		case Left:
-			return Up
-		case Right:
-			return Down
-		}
+	if d == NotSet {
+		panic("not handled")
 	}
 
-	panic("not handled")
+	steps := Direction(2)
+	if turn == Left {
+		steps = 6
+	}
+	return (d-1+steps)%8 + 1
 }

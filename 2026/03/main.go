@@ -12,11 +12,9 @@ func part1(input arg) int {
 
 	g := input.grid
 	isTree := func(row, col int) bool {
-		return g.Nodes[utils.Position{Row: row, Col: col}] == '#'
+		return g.Nodes[utils.NewPosition(row, col)] == '#'
 	}
 
-	// Each square is counted once, from its top side: a pair of trees on the
-	// same row, k apart, with two trees k rows below them.
 	for row := 0; row < g.Rows; row++ {
 		var cols []int
 		for col := 0; col < g.Cols; col++ {

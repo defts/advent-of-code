@@ -22,11 +22,7 @@ func NewGrid[T any](nodes [][]T) Grid[T] {
 	gridMap := make(map[Position]T, len(nodes))
 	for x, node := range nodes {
 		for y, node := range node {
-			point := Position{
-				Row: x,
-				Col: y,
-			}
-			gridMap[point] = node
+			gridMap[NewPosition(x, y)] = node
 		}
 	}
 
@@ -45,7 +41,7 @@ func (g Grid[T]) PositionInBounds(p Position) bool {
 func (g Grid[T]) Print() {
 	for i := 0; i < g.Rows; i++ {
 		for j := 0; j < g.Cols; j++ {
-			if node, ok := g.Nodes[Position{Row: i, Col: j}]; ok {
+			if node, ok := g.Nodes[NewPosition(i, j)]; ok {
 				// test cast node to string
 				if str, ok := any(node).(rune); ok {
 					print(string(str))
