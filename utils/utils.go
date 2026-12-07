@@ -37,6 +37,20 @@ func MustParseInt(input string) int {
 	return num
 }
 
+// GCD returns the greatest common divisor of values, ignoring their signs.
+func GCD(values ...int) int {
+	res := 0
+	for _, v := range values {
+		if v < 0 {
+			v = -v
+		}
+		for v != 0 {
+			res, v = v, res%v
+		}
+	}
+	return res
+}
+
 func GroupLines(lines []string) [][]string {
 	i := 0
 	var res [][]string

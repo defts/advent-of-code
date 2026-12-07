@@ -1,0 +1,8 @@
+X is -1,+1 from U
+G is +0,-0 from H
+P is between U and A
+Q is at 5,5
+A is at 4,6
+Q is between P and A
+U is +2,-2 from P
+R is between A and Q
